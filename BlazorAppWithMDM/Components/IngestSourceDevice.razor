@@ -1,0 +1,59 @@
+﻿@page "/ingest"
+@using BlazorAppWithMDM.Data
+@using BlazorAppWithMDM.Services
+@inject DeviceIngestionService IngestionService
+
+<h3>Ingest Source Device</h3>
+
+<EditForm Model="_source" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+
+    <div>
+        <label>Source System</label><br />
+        <InputText @bind-Value="_source.SourceSystem" />
+    </div>
+
+    <div>
+        <label>Source Record Id</label><br />
+        <InputText @bind-Value="_source.SourceRecordId" />
+    </div>
+
+    <div>
+        <label>Manufacturer</label><br />
+        <InputText @bind-Value="_source.Manufacturer" />
+    </div>
+
+    <div>
+        <label>Serial Number</label><br />
+        <InputText @bind-Value="_source.SerialNumber" />
+    </div>
+
+    <div>
+        <label>Department</label><br />
+        <InputText @bind-Value="_source.Department" />
+    </div>
+
+    <div>
+        <label>Status</label><br />
+        <InputText @bind-Value="_source.Status" />
+    </div>
+
+    <button type="submit">Ingest</button>
+</EditForm>
+
+@if (_saved)
+{
+    <p style="color:green;">Source device ingested successfully</p>
+}
+
+@code {
+    private SourceDevice _source = new();
+    private bool _saved;
+
+    private async Task Save()
+    {
+        await IngestionService.IngestAsync(_source);
+        _saved = true;
+        _source = new SourceDevice();
+    }
+}
